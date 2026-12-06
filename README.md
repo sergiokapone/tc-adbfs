@@ -100,11 +100,14 @@ Freeware, see `LICENSE.txt`: free for private and commercial use, redistribute t
 ## Changelog
 
 ### 1.2 (2026-12-06)
+- *Pair...* shows a QR code; the pairing and the connection are automatic.
+- *Connect...* finds phones by itself (own mDNS search) and reconnects a dropped phone when the plugin is opened.
 - microSD card as its own folder next to *Internal storage* (the old *Files* name still works in saved paths).
-- *Connect…* finds phones by itself (own mDNS search; adb's own search does not see phones on many PCs) and reconnects a dropped phone when the plugin is opened. This fixes phones that went "offline" after a new IP or port.
-- *Pair…* shows a QR code; the pairing and the connection are automatic.
 - *Phone screen on PC* (scrcpy) and *Screen on* / *Screen off* rows.
-- *PC on the phone: start / stop* (portable RustDesk, direct IP): the PC screen on the phone.
+- *PC on the phone: start / stop* (portable RustDesk, direct IP): the plugin offers to install the app on the phone and opens it with the address and password filled in.
+- *PC remote on the phone: start / stop*: a page with Shut down, Restart, Sleep, Lock and Cancel buttons, opened on the phone with the password filled in.
+- A missing adb / scrcpy / RustDesk is explained and the download page offered.
+- Fixed: copying a file from the phone into a drive root (for example `C:\`) failed.
 
 ### 1.1 (2026-12-06)
 - Screen recording (`Screen recording.mp4` in Screenshots).
