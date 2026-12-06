@@ -12,6 +12,9 @@ LogLines=5000
 ScreenshotDirs=DCIM/Screenshots|Pictures/Screenshots
 ; APK copied into Files: ask "install or just copy?" (1) or always copy (0)
 ApkAsk=1
+; screen recording: longest recording in seconds (5-180) and extra screenrecord options
+RecordSeconds=180
+RecordOptions=--bit-rate 8000000
 ; ask before uninstalling an app (Delete in Apps / System apps)
 ConfirmUninstall=1
 ; folders "System apps" and "Android root"
