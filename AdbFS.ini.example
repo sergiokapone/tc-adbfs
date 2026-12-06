@@ -1,0 +1,30 @@
+; AdbFS.ini - put next to AdbFS.wfx64 (all keys optional; the Settings row in the plugin root edits them for you)
+[AdbFS]
+; path to adb.exe; empty = next to the plugin, then PATH, then %ANDROID_HOME%\platform-tools
+Adb=
+; start text of the "Connect..." dialog (IP:port of the "Wireless debugging" screen)
+ConnectDefault=
+; timeout of short adb commands, seconds
+Timeout=20
+; lines of the logcat files
+LogLines=5000
+; screenshot folders on the phone, relative to /sdcard, separated by |
+ScreenshotDirs=DCIM/Screenshots|Pictures/Screenshots
+; APK copied into Files: ask "install or just copy?" (1) or always copy (0)
+ApkAsk=1
+; ask before uninstalling an app (Delete in Apps / System apps)
+ConfirmUninstall=1
+; folders "System apps" and "Android root"
+SystemApps=1
+AndroidRoot=1
+; row "Settings" in the root
+SettingsEntry=1
+; light / dark / auto (= Total Commander's DarkMode); auto / uk / ru / en
+Theme=auto
+Language=auto
+; write AdbFS.log next to the plugin
+; own terminal command, {adb} and {serial} are replaced; empty = Windows Terminal (then cmd)
+Terminal=
+; columns "Source" and "Version code" in the app folders
+DefaultColumns=1
+Debug=0
