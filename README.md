@@ -12,16 +12,16 @@
 - **Terminal** – opens Windows Terminal with the `adb shell` of this phone.
 - **Android root** – browse `/` (Android hides most of it without root).
 - **Connect…** – finds phones with Wireless debugging in the network by itself (mDNS) and connects them, no IP or port to type; a phone that dropped (sleep, new IP or port) is found and reconnected again when you open the plugin. **Pair…** shows a **QR code**: scan it on the phone (Pair device with QR code) and the pairing and connection are done by the plugin; a button leads to the 6-digit code dialog.
-- **Phone screen on PC** – opens the phone screen in a window with mouse and keyboard control (the free program [scrcpy](https://github.com/Genymobile/scrcpy), unpack it next to the plugin or set `Scrcpy=`). **Screen on / Screen off** rows wake or lock the phone.
-- **PC on the phone: start / stop** – shows the PC screen on the phone (portable RustDesk, direct IP, no cloud).
+- **Phone screen on PC** – opens the phone screen in a window with mouse and keyboard control (the free program [scrcpy](https://github.com/Genymobile/scrcpy), unpack it next to the plugin or set `Scrcpy=`). The switch row **Phone screen [off/ON]** wakes or locks the phone.
+- **PC on the phone [off/ON]** – shows the PC screen on the phone (portable RustDesk, direct IP, no cloud).
 - **Settings window** (light and dark), own icons, 32-bit and 64-bit, English / Ukrainian / Russian (follows Total Commander), only system DLLs.
 
-Freeware. Version **1.2**. [Download](https://github.com/sergiokapone/tc-adbfs/releases/latest)
+Freeware. Version **1.3**. [Download](https://github.com/sergiokapone/tc-adbfs/releases/latest)
 
 ## Installation
 
 1. Get **adb.exe**: the portable [SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools) zip from Google. Unpack it anywhere.
-2. Open `AdbFS-1.2.zip` in Total Commander and confirm (or: Configuration › Options › Plugins › File system plugins › Add › `AdbFS.wfx64`).
+2. Open `AdbFS-1.3.zip` in Total Commander and confirm (or: Configuration › Options › Plugins › File system plugins › Add › `AdbFS.wfx64`).
 3. Tell the plugin where `adb.exe` is: Network Neighborhood (`Ctrl+\`) › *Android (ADB)* › **Settings** › *Path to adb.exe*. (Not needed when `adb.exe` is in `PATH` or next to the plugin.)
 
 ## Connecting the phone
@@ -47,15 +47,15 @@ Command line of Total Commander: `quote connect 192.168.1.5:37000`, `quote pair`
 
 ## Screens: phone on PC and PC on phone
 
-- **Phone screen on PC** (row inside a phone): opens the phone screen in a window with mouse and keyboard control. Needs the free [scrcpy](https://github.com/Genymobile/scrcpy): unpack its portable zip into a `scrcpy` folder next to the plugin, or set `Scrcpy=` to its `scrcpy.exe`. `ScrcpyArgs=--turn-screen-off` darkens the phone while mirroring. Rows **Screen on / Screen off** wake or lock the phone.
-- **PC on the phone: start / stop** – shows the PC screen on the phone (portable RustDesk, direct IP, no cloud).
-- **PC on the phone: start / stop** (rows in the plugin root): shows the PC screen on the phone through the free [RustDesk](https://github.com/rustdesk/rustdesk) in *direct IP* mode, no account and no cloud.
+- **Phone screen on PC** (row inside a phone): opens the phone screen in a window with mouse and keyboard control. Needs the free [scrcpy](https://github.com/Genymobile/scrcpy): unpack its portable zip into a `scrcpy` folder next to the plugin, or set `Scrcpy=` to its `scrcpy.exe`. `ScrcpyArgs=--turn-screen-off` darkens the phone while mirroring. The switch row **Phone screen [off/ON]** wakes or locks the phone.
+- **PC on the phone [off/ON]** – shows the PC screen on the phone (portable RustDesk, direct IP, no cloud).
+- **PC on the phone [off/ON]** (one switch row in the plugin root: the name shows the state, Enter toggles): shows the PC screen on the phone through the free [RustDesk](https://github.com/rustdesk/rustdesk) in *direct IP* mode, no account and no cloud.
   1. Download the portable `rustdesk-x.x.x-x86_64.exe` (do **not** install it), run it once, close the *Install* hint with the cross. In its window open *Security*: set a **permanent password** and switch on **Direct IP access**. Close RustDesk.
   2. Unpack/copy RustDesk to a `rustdesk` folder next to the plugin (or set `RustDesk=` to `rustdesk.exe`). A portable copy (`rustdesk.exe` and its `data` folder) is enough.
-  3. With the phone connected over adb, press Enter on **PC on the phone: start**. The plugin starts RustDesk on the PC, checks that the RustDesk app is on the phone (if not, it offers to install it over adb from the official APK on GitHub, downloaded for you; the phone may ask to confirm) and **opens RustDesk on the phone already connected, nothing to type**. Without a phone connected over adb it shows `PC-address:21118` and the password to type into the phone app.
-  4. **PC on the phone: stop** switches it off again. Use it only in a trusted home network.
+  3. With the phone connected over adb, press Enter on **PC on the phone [off]**. The plugin starts RustDesk on the PC, checks that the RustDesk app is on the phone (if not, it offers to install it over adb from the official APK on GitHub, downloaded for you; the phone may ask to confirm) and **opens RustDesk on the phone already connected, nothing to type**. Without a phone connected over adb it shows `PC-address:21118` and the password to type into the phone app.
+  4. Enter on the row again switches it off. Use it only in a trusted home network.
 
-- **PC remote on the phone: start / stop** (rows in the plugin root): a small page with big buttons **Shut down, Restart, Sleep, Lock, Cancel shutdown** for the phone browser (port 21119, home network only, every action needs a password, created on first start and kept in `AdbFS.ini` as `RemotePassword`). With the phone connected over adb the plugin opens the page on the phone by itself; "Add to home screen" in the browser menu gives a button on the phone screen. It works while Total Commander is open. It cannot switch a PC on: a switched-off PC listens to nothing (Wake-on-LAN works rarely, almost never over Wi-Fi).
+- **PC remote on the phone [off/ON]** (one switch row in the plugin root: the name shows the state, Enter toggles): a small page with big buttons **Shut down, Restart, Sleep, Lock, Cancel shutdown** for the phone browser (port 21119, home network only, every action needs a password, created on first start and kept in `AdbFS.ini` as `RemotePassword`). With the phone connected over adb the plugin opens the page on the phone by itself; "Add to home screen" in the browser menu gives a button on the phone screen. It works while Total Commander is open. It cannot switch a PC on: a switched-off PC listens to nothing (Wake-on-LAN works rarely, almost never over Wi-Fi).
 
 ## What else you need (and where to get it)
 
@@ -98,6 +98,10 @@ Nothing is changed on the phone unless you copy, rename, delete or install somet
 Freeware, see `LICENSE.txt`: free for private and commercial use, redistribute the unmodified archive, source code is not published.
 
 ## Changelog
+
+### 1.3 (2026-12-06)
+- One switch row per function (PC on the phone, PC remote, phone screen); the name and icon show the state.
+- `.xapk` install (split APKs and OBB data): drop it into *Apps* like an APK.
 
 ### 1.2 (2026-12-06)
 - *Pair...* shows a QR code; the pairing and the connection are automatic.
