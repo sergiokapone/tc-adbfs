@@ -2,7 +2,7 @@
 
 **AdbFS** is a file system plugin (WFX) for [Total Commander](https://www.ghisler.com/) that shows an Android phone as a folder in Network Neighborhood, over **ADB** (USB cable or wireless debugging). Old ADB plugins are abandoned and MTP is glitchy: this one talks to the phone through `adb`, so it is fast and predictable.
 
-- **Files** – browse the phone's storage, copy both ways (F5 / F6), create folders, rename, delete. Modification times are kept.
+- **Internal storage** and **SD card** – browse the phone's storage, copy both ways (F5 / F6), create folders, rename, delete. Modification times are kept.
 - **Apps** – every user app as `<package>.apk`. **F5 copies the APK out** (an app made of several parts becomes an `.apks` archive). **Copy an `.apk` / `.apks` in = install** (`adb install -r`). **Delete = uninstall** (asks first). F3 shows the version, install time and paths. Extra columns: *Source* (Google Play, Xiaomi GetApps, APK file, system) and *Version code*.
 - **System apps** – the same, uninstall is `pm uninstall --user 0` and can be undone (`cmd package install-existing <package>`).
 - **Screenshots** – `Screen now.png` is a **live screenshot** (F3 shows it, F5 saves it), next to the screenshots the phone has already saved.
@@ -11,22 +11,61 @@
 - **Device info** – model, Android version, battery, storage, memory, screen, Wi-Fi address.
 - **Terminal** – opens Windows Terminal with the `adb shell` of this phone.
 - **Android root** – browse `/` (Android hides most of it without root).
-- **Connect… / Pair…** – connect a phone over Wi-Fi from inside Total Commander.
+- **Connect…** – finds phones with Wireless debugging in the network by itself (mDNS) and connects them, no IP or port to type; a phone that dropped (sleep, new IP or port) is found and reconnected again when you open the plugin. **Pair…** shows a **QR code**: scan it on the phone (Pair device with QR code) and the pairing and connection are done by the plugin; a button leads to the 6-digit code dialog.
+- **Phone screen on PC** – opens the phone screen in a window with mouse and keyboard control (the free program [scrcpy](https://github.com/Genymobile/scrcpy), unpack it next to the plugin or set `Scrcpy=`). **Screen on / Screen off** rows wake or lock the phone.
+- **PC on the phone: start / stop** – shows the PC screen on the phone (portable RustDesk, direct IP, no cloud).
 - **Settings window** (light and dark), own icons, 32-bit and 64-bit, English / Ukrainian / Russian (follows Total Commander), only system DLLs.
 
-Freeware. Version **1.1**. [Download](https://github.com/sergiokapone/tc-adbfs/releases/latest)
+Freeware. Version **1.2**. [Download](https://github.com/sergiokapone/tc-adbfs/releases/latest)
 
 ## Installation
 
 1. Get **adb.exe**: the portable [SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools) zip from Google. Unpack it anywhere.
-2. Open `AdbFS-1.1.zip` in Total Commander and confirm (or: Configuration › Options › Plugins › File system plugins › Add › `AdbFS.wfx64`).
+2. Open `AdbFS-1.2.zip` in Total Commander and confirm (or: Configuration › Options › Plugins › File system plugins › Add › `AdbFS.wfx64`).
 3. Tell the plugin where `adb.exe` is: Network Neighborhood (`Ctrl+\`) › *Android (ADB)* › **Settings** › *Path to adb.exe*. (Not needed when `adb.exe` is in `PATH` or next to the plugin.)
 
 ## Connecting the phone
 
-- **Cable:** on the phone enable *Developer options › USB debugging*, plug it in and allow this PC. The phone appears in the plugin root.
-- **Wi-Fi (Android 11+):** *Developer options › Wireless debugging*. First time only: **Pair…** (IP:port and the 6-digit code of the *Pair device with pairing code* window). Then **Connect…** (IP:port of the main *Wireless debugging* screen; the port changes every time the option is switched on). A paired phone is remembered by adb.
-- Command line of Total Commander: `quote connect 192.168.1.5:37000`, `quote pair`, `quote settings`.
+You need `adb.exe` once: download *SDK Platform-Tools* from Google (portable zip), unpack it anywhere and set its path in the plugin's **Settings** row (key `Adb`).
+
+### Over Wi-Fi (Android 11+), step by step
+
+Phone and PC must be in the same Wi-Fi network.
+
+1. **Phone, once:** *Settings › About phone* – tap *Build number* 7 times (developer mode). Then *Settings › System › Developer options* – switch on **Wireless debugging** and allow it for this network.
+2. **Total Commander:** open the plugin (*Network › File system plugins › AdbFS*) and press Enter on **Pair…**. A window with a **QR code** appears.
+3. **Phone:** *Developer options › Wireless debugging › Pair device with QR code* – point the camera at the code. The plugin pairs and connects by itself; the phone appears in the plugin root as a folder. (No QR? The window has a button for the old way: *Pair device with pairing code* and the 6-digit code.)
+4. **Next times:** just press Enter on **Connect…** – the plugin looks for phones with Wireless debugging in the network (mDNS) and connects them, no IP or port to type. A phone that dropped (sleep, new IP or port) is found again when you open the plugin. If nothing is found, *Connect…* asks for the `IP:port` from the *Wireless debugging* screen.
+
+Pairing is remembered by the phone and by adb, so step 2-3 are needed only once per PC. When you are done, switch *Wireless debugging* off.
+
+### By cable
+
+*Developer options › USB debugging* on, plug the phone in and allow this PC on the phone screen. The phone appears in the plugin root.
+
+Command line of Total Commander: `quote connect 192.168.1.5:37000`, `quote pair`, `quote settings`.
+
+## Screens: phone on PC and PC on phone
+
+- **Phone screen on PC** (row inside a phone): opens the phone screen in a window with mouse and keyboard control. Needs the free [scrcpy](https://github.com/Genymobile/scrcpy): unpack its portable zip into a `scrcpy` folder next to the plugin, or set `Scrcpy=` to its `scrcpy.exe`. `ScrcpyArgs=--turn-screen-off` darkens the phone while mirroring. Rows **Screen on / Screen off** wake or lock the phone.
+- **PC on the phone: start / stop** – shows the PC screen on the phone (portable RustDesk, direct IP, no cloud).
+- **PC on the phone: start / stop** (rows in the plugin root): shows the PC screen on the phone through the free [RustDesk](https://github.com/rustdesk/rustdesk) in *direct IP* mode, no account and no cloud.
+  1. Download the portable `rustdesk-x.x.x-x86_64.exe` (do **not** install it), run it once, close the *Install* hint with the cross. In its window open *Security*: set a **permanent password** and switch on **Direct IP access**. Close RustDesk.
+  2. Unpack/copy RustDesk to a `rustdesk` folder next to the plugin (or set `RustDesk=` to `rustdesk.exe`). A portable copy (`rustdesk.exe` and its `data` folder) is enough.
+  3. Install the RustDesk app on the phone. In the plugin press Enter on **PC on the phone: start**: it shows `PC-address:21118`. Type that into the ID field of the phone app, enter the password – the PC screen is on the phone.
+  4. **PC on the phone: stop** switches it off again. Use it only in a trusted home network.
+
+## What else you need (and where to get it)
+
+The plugin itself is one small file; it drives other free programs. Nothing is bundled. If a program is missing, the plugin says so, explains what to do and offers to open the download page.
+
+| Program | Needed for | Required | Where to get it | Where to put it |
+|---|---|---|---|---|
+| **adb** (SDK Platform-Tools) | everything | yes | [developer.android.com/tools/releases/platform-tools](https://developer.android.com/tools/releases/platform-tools) – *Platform-Tools for Windows* zip | anywhere; set `Adb=` (Settings row), or a `platform-tools` folder next to the plugin |
+| **scrcpy** | *Phone screen on PC* | no | [github.com/Genymobile/scrcpy/releases](https://github.com/Genymobile/scrcpy/releases/latest) – `scrcpy-win64-….zip` | `scrcpy` folder next to the plugin, or `Scrcpy=` |
+| **RustDesk** | *PC on the phone: start / stop* | no | [github.com/rustdesk/rustdesk/releases](https://github.com/rustdesk/rustdesk/releases/latest) – the portable `rustdesk-….-x86_64.exe` (do not install); plus the *RustDesk* app on the phone | `rustdesk` folder next to the plugin, or `RustDesk=` |
+
+On the phone: nothing to install for adb and scrcpy; RustDesk needs its Android app.
 
 ## What the rows do
 
@@ -43,7 +82,7 @@ Nothing is changed on the phone unless you copy, rename, delete or install somet
 
 ## Settings (`AdbFS.ini` next to the plugin, or the *Settings* row)
 
-`Adb`, `ConnectDefault`, `Timeout`, `LogLines`, `ScreenshotDirs`, `ApkAsk` (an APK copied into *Files*: ask "install or copy?"), `ConfirmUninstall`, `SystemApps`, `AndroidRoot`, `RecordSeconds`, `RecordOptions`, `Terminal`, `DefaultColumns`, `SettingsEntry`, `Theme` (auto / light / dark), `Language`, `Debug` (writes `AdbFS.log`). See `AdbFS.ini.example`.
+`Adb`, `ConnectDefault`, `Timeout`, `LogLines`, `ScreenshotDirs`, `ApkAsk` (an APK copied into *Files*: ask "install or copy?"), `ConfirmUninstall`, `SystemApps`, `AndroidRoot`, `RecordSeconds`, `RecordOptions`, `AutoConnect`, `Scrcpy`, `ScrcpyArgs`, `Terminal`, `DefaultColumns`, `SettingsEntry`, `Theme` (auto / light / dark), `Language`, `Debug` (writes `AdbFS.log`). See `AdbFS.ini.example`.
 
 ## Limits
 
@@ -57,6 +96,13 @@ Nothing is changed on the phone unless you copy, rename, delete or install somet
 Freeware, see `LICENSE.txt`: free for private and commercial use, redistribute the unmodified archive, source code is not published.
 
 ## Changelog
+
+### 1.2 (2026-12-06)
+- microSD card as its own folder next to *Internal storage* (the old *Files* name still works in saved paths).
+- *Connect…* finds phones by itself (own mDNS search; adb's own search does not see phones on many PCs) and reconnects a dropped phone when the plugin is opened. This fixes phones that went "offline" after a new IP or port.
+- *Pair…* shows a QR code; the pairing and the connection are automatic.
+- *Phone screen on PC* (scrcpy) and *Screen on* / *Screen off* rows.
+- *PC on the phone: start / stop* (portable RustDesk, direct IP): the PC screen on the phone.
 
 ### 1.1 (2026-12-06)
 - Screen recording (`Screen recording.mp4` in Screenshots).

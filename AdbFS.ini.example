@@ -2,6 +2,8 @@
 [AdbFS]
 ; path to adb.exe; empty = next to the plugin, then PATH, then %ANDROID_HOME%\platform-tools
 Adb=
+; "Connect..." first looks for phones in the network (mDNS) and connects them without typing; also reconnects a phone that dropped
+AutoConnect=1
 ; start text of the "Connect..." dialog (IP:port of the "Wireless debugging" screen)
 ConnectDefault=
 ; timeout of short adb commands, seconds
@@ -26,6 +28,11 @@ SettingsEntry=1
 Theme=auto
 Language=auto
 ; write AdbFS.log next to the plugin
+; screen mirroring (row "Phone screen on PC"): path to scrcpy.exe (default: scrcpy folder next to the plugin, then PATH) and its options
+Scrcpy=
+ScrcpyArgs=
+; "PC on the phone" rows: path to the portable rustdesk.exe (default: rustdesk folder next to the plugin, then PATH)
+RustDesk=
 ; own terminal command, {adb} and {serial} are replaced; empty = Windows Terminal (then cmd)
 Terminal=
 ; columns "Source" and "Version code" in the app folders
