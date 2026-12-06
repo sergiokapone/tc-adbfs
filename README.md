@@ -52,7 +52,7 @@ Command line of Total Commander: `quote connect 192.168.1.5:37000`, `quote pair`
 - **PC on the phone: start / stop** (rows in the plugin root): shows the PC screen on the phone through the free [RustDesk](https://github.com/rustdesk/rustdesk) in *direct IP* mode, no account and no cloud.
   1. Download the portable `rustdesk-x.x.x-x86_64.exe` (do **not** install it), run it once, close the *Install* hint with the cross. In its window open *Security*: set a **permanent password** and switch on **Direct IP access**. Close RustDesk.
   2. Unpack/copy RustDesk to a `rustdesk` folder next to the plugin (or set `RustDesk=` to `rustdesk.exe`). A portable copy (`rustdesk.exe` and its `data` folder) is enough.
-  3. With the phone connected over adb, press Enter on **PC on the phone: start**. The plugin starts RustDesk on the PC, checks that the RustDesk app is on the phone (if not, it offers to open its Google Play page on the phone: you only tap *Install*) and **opens RustDesk on the phone already connected, nothing to type**. Without a phone connected over adb it shows `PC-address:21118` and the password to type into the phone app.
+  3. With the phone connected over adb, press Enter on **PC on the phone: start**. The plugin starts RustDesk on the PC, checks that the RustDesk app is on the phone (if not, it offers to install it over adb from the official APK on GitHub, downloaded for you; the phone may ask to confirm) and **opens RustDesk on the phone already connected, nothing to type**. Without a phone connected over adb it shows `PC-address:21118` and the password to type into the phone app.
   4. **PC on the phone: stop** switches it off again. Use it only in a trusted home network.
 
 ## What else you need (and where to get it)
