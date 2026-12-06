@@ -55,6 +55,8 @@ Command line of Total Commander: `quote connect 192.168.1.5:37000`, `quote pair`
   3. With the phone connected over adb, press Enter on **PC on the phone: start**. The plugin starts RustDesk on the PC, checks that the RustDesk app is on the phone (if not, it offers to install it over adb from the official APK on GitHub, downloaded for you; the phone may ask to confirm) and **opens RustDesk on the phone already connected, nothing to type**. Without a phone connected over adb it shows `PC-address:21118` and the password to type into the phone app.
   4. **PC on the phone: stop** switches it off again. Use it only in a trusted home network.
 
+- **PC remote on the phone: start / stop** (rows in the plugin root): a small page with big buttons **Shut down, Restart, Sleep, Lock, Cancel shutdown** for the phone browser (port 21119, home network only, every action needs a password, created on first start and kept in `AdbFS.ini` as `RemotePassword`). With the phone connected over adb the plugin opens the page on the phone by itself; "Add to home screen" in the browser menu gives a button on the phone screen. It works while Total Commander is open. It cannot switch a PC on: a switched-off PC listens to nothing (Wake-on-LAN works rarely, almost never over Wi-Fi).
+
 ## What else you need (and where to get it)
 
 The plugin itself is one small file; it drives other free programs. Nothing is bundled. If a program is missing, the plugin says so, explains what to do and offers to open the download page.

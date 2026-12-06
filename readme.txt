@@ -26,6 +26,12 @@ CONNECTING
   Command line: quote connect 192.168.1.5:37000 | quote pair | quote settings
   When done, switch "Wireless debugging" off.
 
+PC REMOTE ON THE PHONE
+  Rows "PC remote on the phone: start / stop": a page with buttons Shut down, Restart, Sleep, Lock, Cancel
+  for the phone browser (port 21119, home network, password in AdbFS.ini RemotePassword, created on the
+  first start). With the phone over adb it opens by itself. Works while Total Commander is open; cannot
+  switch a PC on.
+
 WHAT ELSE YOU NEED (nothing is bundled; a missing program is explained and the plugin offers to open its download page)
   adb (required)     developer.android.com/tools/releases/platform-tools  -> Adb= or folder platform-tools next to the plugin
   scrcpy (optional)  github.com/Genymobile/scrcpy/releases/latest         -> folder scrcpy next to the plugin or Scrcpy=

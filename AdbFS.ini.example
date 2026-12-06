@@ -33,6 +33,8 @@ Scrcpy=
 ScrcpyArgs=
 ; "PC on the phone" rows: path to the portable rustdesk.exe (default: rustdesk folder next to the plugin, then PATH)
 RustDesk=
+; "PC remote on the phone" password (created at the first start when empty)
+RemotePassword=
 ; own terminal command, {adb} and {serial} are replaced; empty = Windows Terminal (then cmd)
 Terminal=
 ; columns "Source" and "Version code" in the app folders
