@@ -37,8 +37,8 @@ SCREENS
   PC on the phone: rows "PC on the phone: start / stop" in the plugin root; uses the free
   portable RustDesk in direct IP mode: run it once, Security: set a permanent password and
   switch on Direct IP access; put it in a folder "rustdesk" next to the plugin (or RustDesk=).
-  Install the RustDesk app on the phone, press "start", type the shown PC-address:21118 and
-  the password. "stop" switches it off. Home network only.
+  With the phone connected over adb press "start": the plugin checks the RustDesk app on the phone (offers Google Play if missing) and opens it already connected, nothing to type.
+  "stop" switches it off. Home network only.
 
 INSIDE A PHONE
   Internal storage browse, copy both ways (F5/F6), create folders, rename, delete; times are kept.
