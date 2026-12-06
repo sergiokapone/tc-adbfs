@@ -1,4 +1,4 @@
-AdbFS 1.3 - an Android phone in Total Commander (file system plugin, 32 and 64 bit)
+AdbFS 1.4 - an Android phone in Total Commander (file system plugin, 32 and 64 bit)
 ====================================================================================
 
 Shows an Android phone as a folder in Network Neighborhood ("Android (ADB)") over ADB:
@@ -6,7 +6,7 @@ USB cable or wireless debugging. Freeware.
 
 INSTALLATION
   1. Get adb.exe (Google SDK Platform-Tools, portable zip) and unpack it anywhere.
-  2. Open AdbFS-1.3.zip in Total Commander and confirm.
+  2. Open AdbFS-1.4.zip in Total Commander and confirm.
   3. Network Neighborhood (Ctrl+\) > Android (ADB) > Settings > "Path to adb.exe".
      (Not needed when adb.exe is in PATH or next to the plugin.)
 
@@ -58,6 +58,7 @@ INSIDE A PHONE
                    into Files it asks "install or copy?". Delete = uninstall (asks first).
                    F3 = version, dates, paths. Columns: Source, Version code.
   System apps      the same; uninstall = pm uninstall --user 0 (undo: cmd package install-existing <package>).
+  Camera photos, Downloads   one-step folders (DCIM/Camera, Download).
   Screenshots      "Screen now.png" is a live screenshot (F3 shows, F5 saves) + the phone's own screenshots.
                    "Screen recording.mp4": F5 records the phone screen (up to 180 s); the Cancel button of the progress
                    window stops the recording and keeps the video.

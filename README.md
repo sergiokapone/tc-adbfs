@@ -5,6 +5,7 @@
 - **Internal storage** and **SD card** – browse the phone's storage, copy both ways (F5 / F6), create folders, rename, delete. Modification times are kept.
 - **Apps** – every user app as `<package>.apk`. **F5 copies the APK out** (an app made of several parts becomes an `.apks` archive). **Copy an `.apk` / `.apks` in = install** (`adb install -r`). **Delete = uninstall** (asks first). F3 shows the version, install time and paths. Extra columns: *Source* (Google Play, Xiaomi GetApps, APK file, system) and *Version code*.
 - **System apps** – the same, uninstall is `pm uninstall --user 0` and can be undone (`cmd package install-existing <package>`).
+- **Camera photos** and **Downloads** – one-step folders (`DCIM/Camera`, `Download`) with all file operations.
 - **Screenshots** – `Screen now.png` is a **live screenshot** (F3 shows it, F5 saves it), next to the screenshots the phone has already saved.
 - **Screen recording** – `Screen recording.mp4`: **F5 records the phone screen** (`screenrecord`, up to 180 s, H.264). A progress window runs; its **Cancel button stops the recording and keeps the video**. F3 / Enter only describe the row. Options: `RecordSeconds`, `RecordOptions` (for example `--size 720x1600`).
 - **Logcat** – log files (all, errors, crashes, events), taken when you open or copy them.
@@ -16,12 +17,12 @@
 - **PC on the phone [off/ON]** – shows the PC screen on the phone (portable RustDesk, direct IP, no cloud).
 - **Settings window** (light and dark), own icons, 32-bit and 64-bit, English / Ukrainian / Russian (follows Total Commander), only system DLLs.
 
-Freeware. Version **1.3**. [Download](https://github.com/sergiokapone/tc-adbfs/releases/latest)
+Freeware. Version **1.4**. [Download](https://github.com/sergiokapone/tc-adbfs/releases/latest)
 
 ## Installation
 
 1. Get **adb.exe**: the portable [SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools) zip from Google. Unpack it anywhere.
-2. Open `AdbFS-1.3.zip` in Total Commander and confirm (or: Configuration › Options › Plugins › File system plugins › Add › `AdbFS.wfx64`).
+2. Open `AdbFS-1.4.zip` in Total Commander and confirm (or: Configuration › Options › Plugins › File system plugins › Add › `AdbFS.wfx64`).
 3. Tell the plugin where `adb.exe` is: Network Neighborhood (`Ctrl+\`) › *Android (ADB)* › **Settings** › *Path to adb.exe*. (Not needed when `adb.exe` is in `PATH` or next to the plugin.)
 
 ## Connecting the phone
@@ -98,6 +99,9 @@ Nothing is changed on the phone unless you copy, rename, delete or install somet
 Freeware, see `LICENSE.txt`: free for private and commercial use, redistribute the unmodified archive, source code is not published.
 
 ## Changelog
+
+### 1.4 (2026-12-06)
+- *Camera photos* and *Downloads* folders next to *Screenshots*.
 
 ### 1.3 (2026-12-06)
 - One switch row per function (PC on the phone, PC remote, phone screen); the name and icon show the state.
