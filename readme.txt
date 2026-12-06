@@ -1,4 +1,4 @@
-AdbFS 1.4 - an Android phone in Total Commander (file system plugin, 32 and 64 bit)
+AdbFS 1.5 - an Android phone in Total Commander (file system plugin, 32 and 64 bit)
 ====================================================================================
 
 Shows an Android phone as a folder in Network Neighborhood ("Android (ADB)") over ADB:
@@ -6,7 +6,7 @@ USB cable or wireless debugging. Freeware.
 
 INSTALLATION
   1. Get adb.exe (Google SDK Platform-Tools, portable zip) and unpack it anywhere.
-  2. Open AdbFS-1.4.zip in Total Commander and confirm.
+  2. Open AdbFS-1.5.zip in Total Commander and confirm.
   3. Network Neighborhood (Ctrl+\) > Android (ADB) > Settings > "Path to adb.exe".
      (Not needed when adb.exe is in PATH or next to the plugin.)
 
@@ -48,6 +48,10 @@ SCREENS
 
 XAPK
   .xapk files install like .apk (drop into Apps).
+
+YOUR OWN FOLDERS
+  Open a folder, go back to the phone folder, Enter on "Add a folder here..." (or Alt+Enter on a file in it).
+  The shortcut is a folder next to "Camera photos", kept per phone. F8 removes only the shortcut.
 
 INSIDE A PHONE
   Internal storage browse, copy both ways (F5/F6), create folders, rename, delete; times are kept.
