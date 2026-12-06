@@ -102,6 +102,7 @@ Freeware, see `LICENSE.txt`: free for private and commercial use, redistribute t
 ## Changelog
 
 ### 1.5 (2026-12-06)
+- *Device info* is written in plain words (charging, temperature, battery health, free space) instead of raw Android numbers.
 - Opening the plugin is instant when the phone is off or asleep: the search for it now runs in the background and the panel is re-read when it shows up.
 - Your own folder shortcuts inside each phone folder.
 
