@@ -102,6 +102,7 @@ Freeware, see `LICENSE.txt`: free for private and commercial use, redistribute t
 ## Changelog
 
 ### 1.5.2 (2026-12-13)
+- **Several phones:** *PC on the phone* and *PC remote on the phone* ask which phone to use ("Yes = this phone, No = the next one"); with one phone nothing is asked.
 - **F8 / Delete says what it is going to do.** On the files of the phone: "Delete from the PHONE for good? There is no recycle bin" (one question per operation; `ConfirmDelete=0` or the settings window turns it off). On a phone folder: "Disconnect the phone? Nothing on it is deleted". On a shortcut: "Remove the shortcut? The folder stays". On a built-in folder: it cannot be deleted.
 - **A disconnected phone stays disconnected.** It disappears from the list and is not reconnected by itself (adb used to bring it straight back) until you press *Connect...* or *Pair...*.
 - **Fixed a phantom second row** of the same phone: an adb name with a space in it (`...(2)._adb-tls-connect._tcp`) was read wrongly.
