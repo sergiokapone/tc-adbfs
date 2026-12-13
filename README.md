@@ -18,12 +18,12 @@
 - **PC on the phone [off/ON]** – shows the PC screen on the phone (portable RustDesk, direct IP, no cloud).
 - **Settings window** (light and dark), own icons, 32-bit and 64-bit, English / Ukrainian / Russian (follows Total Commander), only system DLLs.
 
-Freeware. Version **1.5**. [Download](https://github.com/sergiokapone/tc-adbfs/releases/latest)
+Freeware. Version **1.5.1**. [Download](https://github.com/sergiokapone/tc-adbfs/releases/latest)
 
 ## Installation
 
 1. Get **adb.exe**: the portable [SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools) zip from Google. Unpack it anywhere.
-2. Open `AdbFS-1.5.zip` in Total Commander and confirm (or: Configuration › Options › Plugins › File system plugins › Add › `AdbFS.wfx64`).
+2. Open `AdbFS-1.5.1.zip` in Total Commander and confirm (or: Configuration › Options › Plugins › File system plugins › Add › `AdbFS.wfx64`).
 3. Tell the plugin where `adb.exe` is: Network Neighborhood (`Ctrl+\`) › *Android (ADB)* › **Settings** › *Path to adb.exe*. (Not needed when `adb.exe` is in `PATH` or next to the plugin.)
 
 ## Connecting the phone
@@ -100,6 +100,10 @@ Nothing is changed on the phone unless you copy, rename, delete or install somet
 Freeware, see `LICENSE.txt`: free for private and commercial use, redistribute the unmodified archive, source code is not published.
 
 ## Changelog
+
+### 1.5.1 (2026-12-13)
+- **F8 / Delete on a phone folder only disconnects the phone.** Before, Total Commander treated it as "delete everything inside". F8 on the built-in folders (Internal storage, Downloads, Camera photos, Apps...) now does nothing.
+- **One row per phone.** adb often lists the same phone twice (two connect services); the plugin shows it once, named `Phone name [hardware serial]`, and *Disconnect* / F8 drops all its entries.
 
 ### 1.5 (2026-12-06)
 - *Device info* is written in plain words (charging, temperature, battery health, free space) instead of raw Android numbers.

@@ -1,4 +1,4 @@
-AdbFS 1.5 - an Android phone in Total Commander (file system plugin, 32 and 64 bit)
+AdbFS 1.5.1 - an Android phone in Total Commander (file system plugin, 32 and 64 bit)
 ====================================================================================
 
 Shows an Android phone as a folder in Network Neighborhood ("Android (ADB)") over ADB:
@@ -6,7 +6,7 @@ USB cable or wireless debugging. Freeware.
 
 INSTALLATION
   1. Get adb.exe (Google SDK Platform-Tools, portable zip) and unpack it anywhere.
-  2. Open AdbFS-1.5.zip in Total Commander and confirm.
+  2. Open AdbFS-1.5.1.zip in Total Commander and confirm.
   3. Network Neighborhood (Ctrl+\) > Android (ADB) > Settings > "Path to adb.exe".
      (Not needed when adb.exe is in PATH or next to the plugin.)
 
