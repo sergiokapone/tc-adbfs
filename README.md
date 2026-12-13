@@ -18,12 +18,12 @@
 - **PC on the phone [off/ON]** – shows the PC screen on the phone (portable RustDesk, direct IP, no cloud).
 - **Settings window** (light and dark), own icons, 32-bit and 64-bit, English / Ukrainian / Russian (follows Total Commander), only system DLLs.
 
-Freeware. Version **1.5.1**. [Download](https://github.com/sergiokapone/tc-adbfs/releases/latest)
+Freeware. Version **1.5.2**. [Download](https://github.com/sergiokapone/tc-adbfs/releases/latest)
 
 ## Installation
 
 1. Get **adb.exe**: the portable [SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools) zip from Google. Unpack it anywhere.
-2. Open `AdbFS-1.5.1.zip` in Total Commander and confirm (or: Configuration › Options › Plugins › File system plugins › Add › `AdbFS.wfx64`).
+2. Open `AdbFS-1.5.2.zip` in Total Commander and confirm (or: Configuration › Options › Plugins › File system plugins › Add › `AdbFS.wfx64`).
 3. Tell the plugin where `adb.exe` is: Network Neighborhood (`Ctrl+\`) › *Android (ADB)* › **Settings** › *Path to adb.exe*. (Not needed when `adb.exe` is in `PATH` or next to the plugin.)
 
 ## Connecting the phone
@@ -82,11 +82,11 @@ On the phone: nothing to install for adb and scrcpy; RustDesk needs its Android 
 | `Device info.txt`, `Log (…).txt` | open / copy a fresh text | shows it |
 | `<package>.apk` | F5 copies the APK (`.apks` for split apps) | version, dates, paths |
 
-Nothing is changed on the phone unless you copy, rename, delete or install something yourself. Uninstalling asks first (`ConfirmUninstall=1`).
+Nothing is changed on the phone unless you copy, rename, delete or install something yourself. Uninstalling asks first (`ConfirmUninstall=1`), and so does deleting files from the phone (`ConfirmDelete=1`).
 
 ## Settings (`AdbFS.ini` next to the plugin, or the *Settings* row)
 
-`Adb`, `ConnectDefault`, `Timeout`, `LogLines`, `ScreenshotDirs`, `ApkAsk` (an APK copied into *Files*: ask "install or copy?"), `ConfirmUninstall`, `SystemApps`, `AndroidRoot`, `RecordSeconds`, `RecordOptions`, `AutoConnect`, `Scrcpy`, `ScrcpyArgs`, `Terminal`, `DefaultColumns`, `SettingsEntry`, `Theme` (auto / light / dark), `Language`, `Debug` (writes `AdbFS.log`). See `AdbFS.ini.example`.
+`Adb`, `ConnectDefault`, `Timeout`, `LogLines`, `ScreenshotDirs`, `ApkAsk` (an APK copied into *Files*: ask "install or copy?"), `ConfirmUninstall`, `ConfirmDelete`, `SystemApps`, `AndroidRoot`, `RecordSeconds`, `RecordOptions`, `AutoConnect`, `Scrcpy`, `ScrcpyArgs`, `Terminal`, `DefaultColumns`, `SettingsEntry`, `Theme` (auto / light / dark), `Language`, `Debug` (writes `AdbFS.log`). See `AdbFS.ini.example`.
 
 ## Limits
 
@@ -100,6 +100,12 @@ Nothing is changed on the phone unless you copy, rename, delete or install somet
 Freeware, see `LICENSE.txt`: free for private and commercial use, redistribute the unmodified archive, source code is not published.
 
 ## Changelog
+
+### 1.5.2 (2026-12-13)
+- **F8 / Delete says what it is going to do.** On the files of the phone: "Delete from the PHONE for good? There is no recycle bin" (one question per operation; `ConfirmDelete=0` or the settings window turns it off). On a phone folder: "Disconnect the phone? Nothing on it is deleted". On a shortcut: "Remove the shortcut? The folder stays". On a built-in folder: it cannot be deleted.
+- **A disconnected phone stays disconnected.** It disappears from the list and is not reconnected by itself (adb used to bring it straight back) until you press *Connect...* or *Pair...*.
+- **Fixed a phantom second row** of the same phone: an adb name with a space in it (`...(2)._adb-tls-connect._tcp`) was read wrongly.
+- The phone name is remembered (`[Names]` in `AdbFS.ini`), so it is never shown as a model code. *Connect...* also asks adb for phones when its own search finds none.
 
 ### 1.5.1 (2026-12-13)
 - **F8 / Delete on a phone folder only disconnects the phone.** Before, Total Commander treated it as "delete everything inside". F8 on the built-in folders (Internal storage, Downloads, Camera photos, Apps...) now does nothing.

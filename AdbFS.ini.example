@@ -19,6 +19,7 @@ RecordSeconds=180
 RecordOptions=--bit-rate 8000000
 ; ask before uninstalling an app (Delete in Apps / System apps)
 ConfirmUninstall=1
+ConfirmDelete=1
 ; folders "System apps" and "Android root"
 SystemApps=1
 AndroidRoot=1
