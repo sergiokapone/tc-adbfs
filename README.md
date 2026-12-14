@@ -18,12 +18,12 @@
 - **PC on the phone [off/ON]** – shows the PC screen on the phone (portable RustDesk, direct IP, no cloud).
 - **Settings window** (light and dark), own icons, 32-bit and 64-bit, English / Ukrainian / Russian (follows Total Commander), only system DLLs.
 
-Freeware. Version **1.5.2**. [Download](https://github.com/sergiokapone/tc-adbfs/releases/latest)
+Freeware. Version **1.5.3**. [Download](https://github.com/sergiokapone/tc-adbfs/releases/latest)
 
 ## Installation
 
 1. Get **adb.exe**: the portable [SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools) zip from Google. Unpack it anywhere.
-2. Open `AdbFS-1.5.2.zip` in Total Commander and confirm (or: Configuration › Options › Plugins › File system plugins › Add › `AdbFS.wfx64`).
+2. Open `AdbFS-1.5.3.zip` in Total Commander and confirm (or: Configuration › Options › Plugins › File system plugins › Add › `AdbFS.wfx64`).
 3. Tell the plugin where `adb.exe` is: Network Neighborhood (`Ctrl+\`) › *Android (ADB)* › **Settings** › *Path to adb.exe*. (Not needed when `adb.exe` is in `PATH` or next to the plugin.)
 
 ## Connecting the phone
@@ -100,6 +100,12 @@ Nothing is changed on the phone unless you copy, rename, delete or install somet
 Freeware, see `LICENSE.txt`: free for private and commercial use, redistribute the unmodified archive, source code is not published.
 
 ## Changelog
+
+### 1.5.3 (2026-12-14)
+- **Faster phone folder:** opening a phone takes 0.15-0.25 s instead of 0.5-1.8 s (the SD card is read from the phone's mount list, and the screen state comes in the same call).
+- **The list of phones is read without blocking other work**, and the plugin root reuses a list younger than 1 s.
+- **Safer with very long names and paths:** all texts are always terminated, nothing is written outside its buffer. The log is limited to 4 MB (`AdbFS.log.old` keeps the older part).
+- **`Debug=1` now logs how long each action took:** opening a folder, copying a file, running an item.
 
 ### 1.5.2 (2026-12-13)
 - **Several phones:** *PC on the phone* and *PC remote on the phone* ask which phone to use ("Yes = this phone, No = the next one"); with one phone nothing is asked.
