@@ -18,12 +18,12 @@
 - **PC on the phone [off/ON]** – shows the PC screen on the phone (portable RustDesk, direct IP, no cloud).
 - **Settings window** (light and dark), own icons, 32-bit and 64-bit, English / Ukrainian / Russian (follows Total Commander), only system DLLs.
 
-Freeware. Version **1.5.3**. [Download](https://github.com/sergiokapone/tc-adbfs/releases/latest)
+Freeware. Version **1.5.4**. [Download](https://github.com/sergiokapone/tc-adbfs/releases/latest)
 
 ## Installation
 
 1. Get **adb.exe**: the portable [SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools) zip from Google. Unpack it anywhere.
-2. Open `AdbFS-1.5.3.zip` in Total Commander and confirm (or: Configuration › Options › Plugins › File system plugins › Add › `AdbFS.wfx64`).
+2. Open `AdbFS-1.5.4.zip` in Total Commander and confirm (or: Configuration › Options › Plugins › File system plugins › Add › `AdbFS.wfx64`).
 3. Tell the plugin where `adb.exe` is: Network Neighborhood (`Ctrl+\`) › *Android (ADB)* › **Settings** › *Path to adb.exe*. (Not needed when `adb.exe` is in `PATH` or next to the plugin.)
 
 ## Connecting the phone
@@ -100,6 +100,11 @@ Nothing is changed on the phone unless you copy, rename, delete or install somet
 Freeware, see `LICENSE.txt`: free for private and commercial use, redistribute the unmodified archive, source code is not published.
 
 ## Changelog
+
+### 1.5.4 (2026-12-14)
+- **Clear messages instead of "failed" / "no answer":** if `adb.exe` is missing or does not start (for example `AdbWinApi.dll` is not next to it) the plugin says so and tells what to do; a failed *Connect...* or *Pair...* lists the usual causes (Wireless debugging off, other network, phone not paired yet).
+- **`Adb=` may be a folder:** pointing the setting to the `platform-tools` folder now works (the plugin takes `adb.exe` inside it); before, it silently failed.
+- **The QR pairing window tells when a phone is already connected** (pairing is only needed for a new phone).
 
 ### 1.5.3 (2026-12-14)
 - **Faster phone folder:** opening a phone takes 0.15-0.25 s instead of 0.5-1.8 s (the SD card is read from the phone's mount list, and the screen state comes in the same call).
